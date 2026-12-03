@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111411">
+  <title>Loldodge · Cognitive trainer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23c9ff55'/%3E%3Cpath d='M8 28 17 10h6l-9 18zm10 0 9-18h5l-9 18z' fill='%23111411'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-aim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 24 24"><path d="M2 13h5l3-8 4 14 3-9 2 3h3"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 9q3 3 0 6m2-9q6 6 0 12"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 4h7l2 2 2-2h7v15h-7l-2 2-2-2H3zM12 6v15"/></symbol>
+  </svg>
+  <header class="mast"><div class="mast-inner">
+    <div class="brand"><svg aria-hidden="true" viewBox="0 0 42 32"><path d="M0 27 13 3h8L8 27zm14 0L27 3h8L22 27zm13 0 8-14h7l-8 14z"/></svg>LOLDODGE</div>
+    <span class="mast-divider"></span><span class="lab-label">TRAINING LAB</span>
+    <div class="mast-actions"><button id="library"><svg class="icon"><use href="#i-grid"/></svg>Skill library</button><button id="sound" aria-pressed="false" aria-label="Toggle sound"><svg class="icon"><use href="#i-sound"/></svg><span id="sound-label">Sound off</span></button></div>
+  </div></header>
+  <main>
+    <section class="intro">
+      <div><div class="eyebrow"><span class="dash"></span> SKILL MODULE <b>/</b> 01</div><h1>Cognitive<span>.</span></h1>
+      <p>Track the motion. Read the signal. Split your attention.</p></div>
+      <div class="discipline"><span class="stripe"></span> DUAL-TASK DRILL</div>
+    </section>
+    <div class="layout">
+      <section class="station" aria-label="Cognitive drill">
+        <div class="arena-border">
+          <div class="arena-head"><h2><svg class="icon"><use href="#i-aim"/></svg> Training arena</h2><span class="state"><i></i><span id="hud-state">Ready</span></span></div>
+          <div class="metrics">
+            <div class="clock"><small>TIME LEFT</small><strong id="time">00:45</strong></div><div><small>HITS</small><strong id="hits">0</strong></div><div><small>ACCURACY</small><strong id="accuracy">—</strong></div><div><small>LIVE STREAK</small><strong id="streak">0</strong></div>
+          </div>
+          <div id="field">
+            <svg class="map" viewBox="0 0 860 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs><path id="ridge" d="M-170-10C-164-59-116-69-86-97S-9-147 30-125 68-96 109-86 161-33 148 7 110 45 80 79 13 125-24 112-66 78-106 76-174 36-170-10Z"/>
+              <g id="hills"><use href="#ridge"/><use href="#ridge" transform="scale(1.13)"/><use href="#ridge" transform="scale(1.26)"/><use href="#ridge" transform="scale(1.4)"/><use href="#ridge" transform="scale(1.55)"/><use href="#ridge" transform="scale(.86)"/><use href="#ridge" transform="scale(.72)"/><use href="#ridge" transform="scale(.58)"/><use href="#ridge" transform="scale(.44)"/><use href="#ridge" transform="scale(.3)"/></g></defs>
+              <g fill="none" stroke="currentColor" stroke-width="1"><use href="#hills" transform="translate(22 0) rotate(-17) scale(1.6 .94)"/><use href="#hills" transform="translate(785 352) rotate(-35) scale(1.85 1.15)"/></g>
+            </svg>
+            <span class="field-label">FIELD&nbsp; / &nbsp;01</span><span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+            <div class="reticle" aria-hidden="true">+</div><div id="targets" aria-hidden="true"></div>
+            <div class="pads"><div class="pad-caption"><i></i> SIGNAL PADS</div><div class="pad-row"><button id="pad-D" aria-label="D signal pad">D</button><button id="pad-F" aria-label="F signal pad">F</button></div></div>
+            <div id="overlay" hidden></div>
+          </div>
+          <div class="console"><div class="signal-bars" aria-hidden="true">▂▅▇▃</div><span id="feedback" role="status">Arena ready. Start when you're set.</span></div>
+        </div>
+        <div class="sessions"><label for="duration">SESSION LENGTH <select id="duration"><option value="30">30 seconds</option><option value="45" selected>45 seconds</option><option value="60">60 seconds</option></select></label><button id="action">Start session</button></div>
+      </section>
+      <aside><div class="guide"><div class="guide-head"><svg class="icon"><use href="#i-book"/></svg><h2>Field guide</h2><span>REF. 01</span></div>
+        <div class="guide-item"><div class="step"><span>01</span> TRACKING</div><h3>Track &amp; strike</h3><div class="keys"><kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd><kbd>R</kbd></div><p>Aim at a moving target and press its matching key. Each letter moves at a different speed.</p></div>
+        <div class="guide-item"><div class="step alert"><span>02</span> SIGNAL RESPONSE</div><h3>Answer the pulse</h3><div class="keys red"><kbd>D</kbd><kbd>F</kbd></div><p>Watch the fixed pads at bottom left. When one glows red, click it or press its key while it’s lit.</p></div>
+      </div>
+      <div class="focus"><svg class="icon"><use href="#i-signal"/></svg><div><h3>Training focus</h3><p>Build reaction speed and visual awareness by multitasking between targets and pad cues.</p></div></div>
+      </aside>
+    </div>
+    <footer><span><i></i> LOLDODGE SYSTEMS</span><span>COGNITIVE SERIES &nbsp;/&nbsp; VOL. 01</span></footer>
+  </main>
+  <dialog id="skills" aria-labelledby="library-title"><div class="lib-top"><span class="eyebrow">TRAINING LAB / REGISTRY</span><button id="close-library" aria-label="Close skill library">×</button></div><h2 id="library-title">Skill library</h2><p>Select a training module.</p><div id="skill-list"></div></dialog>
+  <script src="game.js"></script>
+</body>
+</html>
